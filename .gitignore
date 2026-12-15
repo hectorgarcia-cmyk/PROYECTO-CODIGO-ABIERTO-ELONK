@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Compilados
+dist/
+dist-ssr/
+build/
+
+# Variables de entorno (NUNCA subir claves)
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Registros
+*.log
+npm-debug.log*
+log_instalacion.txt
+
+# Editor y sistema
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
