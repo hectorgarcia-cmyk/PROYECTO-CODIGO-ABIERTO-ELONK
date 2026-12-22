@@ -144,3 +144,11 @@ code {
   color: #0a2e1f;
   font-weight: 700;
 }
+.whatsapp {
+  background: #14613f;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}

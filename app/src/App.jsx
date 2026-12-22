@@ -22,7 +22,7 @@ function App() {
         </div>
         <div className="anuncios">
                           {visibles.map((p) => (
-            <Tarjeta key={p.id} foto={p.foto} nombre={p.nombre} precio={p.precio} vendedor={p.vendedor} />
+            <Tarjeta key={p.id} foto={p.foto} nombre={p.nombre} precio={p.precio} vendedor={p.vendedor}  telefono={p.telefono} />
           ))}      
                  </div>     </main>
     </div>
