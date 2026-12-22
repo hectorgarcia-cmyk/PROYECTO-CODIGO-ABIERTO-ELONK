@@ -30,3 +30,4 @@ log_instalacion.txt
 .idea/
 .DS_Store
 Thumbs.db
+.Rhistory

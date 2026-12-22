@@ -1,34 +1,30 @@
-// App.jsx - Componente principal de ELONK
-// Todo lo que se ve en pantalla sale de este archivo.
-
-import { useState } from 'react'
 import './App.css'
+import { useState } from 'react'
+import Tarjeta from './Tarjeta'
+import productos from './productos'
 
 function App() {
-  // useState guarda un dato que puede cambiar.
-  // "contador" es el valor y "setContador" es la funcion que lo cambia.
-  const [contador, setContador] = useState(0)
-
+    const [filtro, setFiltro] = useState('todos')
+  const visibles = productos.filter((p) => filtro === 'todos' || p.tipo === filtro)
   return (
     <div className="pantalla">
       <header className="cabecera">
-        <span className="marca">ELONK</span>
-        <span className="etiqueta">Proyecto Codigo Abierto</span>
+        <span className="marca">ClubMarket</span>
       </header>
 
       <main className="contenido">
-        <h1>Hola, Hector</h1>
-        <p className="subtitulo">
-          Esta es la base de tu aplicacion. Edita <code>src/App.jsx</code>,
-          guarda con Ctrl + S, y el navegador se actualiza solo.
-        </p>
-
-        <button className="boton" onClick={() => setContador(contador + 1)}>
-          Lo has pulsado {contador} veces
-        </button>
-      </main>
-
-      <footer className="pie">React + Vite</footer>
+        <h1>Todo lo que necesitas está aquí</h1>
+        <p className="subtitulo">Compra, vende y encuentra servicios.</p>
+                <div className="filtros">
+                    <button className={filtro === 'todos' ? 'filtro activo' : 'filtro'} onClick={() => setFiltro('todos')}>Todos</button>
+          <button className={filtro === 'producto' ? 'filtro activo' : 'filtro'} onClick={() => setFiltro('producto')}>Productos</button>
+          <button className={filtro === 'servicio' ? 'filtro activo' : 'filtro'} onClick={() => setFiltro('servicio')}>Servicios</button>
+        </div>
+        <div className="anuncios">
+                          {visibles.map((p) => (
+            <Tarjeta key={p.id} foto={p.foto} nombre={p.nombre} precio={p.precio} vendedor={p.vendedor} />
+          ))}      
+                 </div>     </main>
     </div>
   )
 }
