@@ -152,3 +152,30 @@ code {
   text-decoration: none;
   font-weight: 600;
 }
+.menu {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+}
+.formulario {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  background: #fffaf0;
+  color: #0a2e1f;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #c9a961;
+  border-radius: 8px;
+}
