@@ -7,13 +7,22 @@ import Publicar from './Publicar'
 function App() {
     const [pantalla, setPantalla] = useState('inicio')
     const [filtro, setFiltro] = useState('todos')
-    const [anuncios, setAnuncios] = useState(productos)
+     const [anuncios, setAnuncios] = useState(() => JSON.parse(localStorage.getItem('anuncios')) ?? productos)
   const visibles = anuncios.filter((p) => filtro === 'todos' || p.tipo === filtro)
 
   function agregarAnuncio(nuevo) {
-    setAnuncios([nuevo, ...anuncios])
+        const lista = [nuevo, ...anuncios]
+    setAnuncios(lista)
+    localStorage.setItem('anuncios', JSON.stringify(lista))
     setFiltro('todos')
     setPantalla('inicio')
+  }
+  
+  function eliminarAnuncio(id) {
+    if (!confirm('¿Eliminar este anuncio?')) return
+    const lista = anuncios.filter((p) => p.id !== id)
+    setAnuncios(lista)
+    localStorage.setItem('anuncios', JSON.stringify(lista))
   }
   return (
     <div className="pantalla">
@@ -35,7 +44,7 @@ function App() {
         </div>
         <div className="anuncios">
                           {visibles.map((p) => (
-            <Tarjeta key={p.id} foto={p.foto} nombre={p.nombre} precio={p.precio} vendedor={p.vendedor}  telefono={p.telefono} />
+            <Tarjeta key={p.id} foto={p.foto} nombre={p.nombre} precio={p.precio} vendedor={p.vendedor}  telefono={p.telefono} alEliminar={() => eliminarAnuncio(p.id)} />
           ))}      
                  </div>     </main> 
                        )}

@@ -179,3 +179,9 @@ code {
   border: 1px solid #c9a961;
   border-radius: 8px;
 }
+.eliminar {
+  background: none;
+  border: none;
+  color: #9b2c2c;
+  cursor: pointer;
+}

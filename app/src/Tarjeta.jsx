@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function Tarjeta({ foto, nombre, precio, vendedor, telefono  }) {
+function Tarjeta({ foto, nombre, precio, vendedor, telefono, alEliminar  }) {
   const [meGusta, setMeGusta] = useState(false)
     const mensaje = `Hola, vi en ClubMarket tu anuncio de ${nombre}. ¿Sigue disponible?`
   const enlace = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`
@@ -16,6 +16,7 @@ function Tarjeta({ foto, nombre, precio, vendedor, telefono  }) {
       <button className="like" onClick={() => setMeGusta(!meGusta)}>
         {meGusta ? '❤️ Te gusta' : '🤍 Me gusta'}
       </button>
+            <button className="eliminar" onClick={alEliminar}>Eliminar</button>
     </div>
   )
 }

@@ -2,9 +2,9 @@ function Publicar({ alPublicar }) {
   function enviar(evento) {
     evento.preventDefault()
     const datos = Object.fromEntries(new FormData(evento.target))
-    const foto = datos.tipo === 'producto' ? '🛍️' : '🛠️'
+    
         const precio = '$' + Number(datos.precio).toLocaleString('es-CO')
-    alPublicar({ ...datos, precio, foto, id: Date.now() })
+        alPublicar({ ...datos, precio, id: Date.now() })
   }
   return (
     <main className="contenido">
@@ -19,6 +19,18 @@ function Publicar({ alPublicar }) {
         </label>
         <label>Nombre del anuncio
           <input name="nombre" placeholder="Ej: Clases de tenis" required />
+        </label>
+                <label>Dibujo
+          <select name="foto">
+            <option value="🛍️">🛍️ Compras</option>
+            <option value="🍔">🍔 Comida</option>
+            <option value="⛳">⛳ Golf</option>
+            <option value="🎾">🎾 Tenis</option>
+            <option value="🌿">🌿 Jardín</option>
+            <option value="🏠">🏠 Hogar</option>
+            <option value="🛠️">🛠️ Reparaciones</option>
+            <option value="🎓">🎓 Clases</option>
+          </select>
         </label>
         <label>Precio
                     <input name="precio" type="number" min="1" placeholder="Ej: 50000" required />
